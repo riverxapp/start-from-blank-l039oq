@@ -1,66 +1,467 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Edit Me</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      color-scheme: light;
-    }
 
-    * {
-      box-sizing: border-box;
-    }
+<!doctype html>
+<html lang="en" class="scroll-smooth dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forge Fitness Coaching | Train with Structure</title>
+    <meta
+      name="description"
+      content="A fitness coaching landing page built to turn curiosity into consult calls, program signups, and stronger results."
+    />
+    <script>
+      try {
+        if (
+          localStorage.theme === "dark" ||
+          (!("theme" in localStorage) &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+      } catch (e) {}
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
+    <style>
+      :root {
+        --shadow-soft: 0 24px 80px rgba(15, 23, 42, 0.12);
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
+    <div class="min-h-screen overflow-x-clip">
+      <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur-xl dark:border-slate-800/80 dark:bg-slate-950/75">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+          <a href="#top" class="flex items-center gap-3 text-sm font-semibold tracking-tight text-slate-900 dark:text-white">
+            <span class="grid h-10 w-10 place-items-center rounded-2xl bg-slate-900 text-sm font-black text-white dark:bg-white dark:text-slate-900">F</span>
+            <span class="flex flex-col leading-tight">
+              <span>Forge Fitness</span>
+              <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Coaching that sticks</span>
+            </span>
+          </a>
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #ffffff;
-      color: #111111;
-      font-family: "Inter", sans-serif;
-    }
+          <nav class="hidden items-center gap-6 md:flex" aria-label="Primary">
+            <a class="text-sm font-medium text-slate-600 transition hover:text-slate-900 dark:text-slate-300 dark:hover:text-white" href="#results">Results</a>
+            <a class="text-sm font-medium text-slate-600 transition hover:text-slate-900 dark:text-slate-300 dark:hover:text-white" href="#process">Process</a>
+            <a class="text-sm font-medium text-slate-600 transition hover:text-slate-900 dark:text-slate-300 dark:hover:text-white" href="#plans">Plans</a>
+            <a class="text-sm font-medium text-slate-600 transition hover:text-slate-900 dark:text-slate-300 dark:hover:text-white" href="#faq">FAQ</a>
+          </nav>
 
-    main {
-      width: min(28rem, calc(100vw - 2rem));
-      text-align: center;
-    }
+          <div class="flex items-center gap-3">
+            <button
+              type="button"
+              data-theme-toggle
+              class="inline-flex h-11 items-center gap-2 rounded-full border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-slate-900/20 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:bg-slate-800"
+              aria-label="Toggle theme"
+            >
+              <span data-theme-icon>☾</span>
+              <span class="hidden sm:inline" data-theme-label>Dark</span>
+            </button>
+            <a
+              href="#contact"
+              class="inline-flex h-11 items-center justify-center rounded-full bg-slate-900 px-5 text-sm font-semibold text-white shadow-lg shadow-slate-900/20 transition hover:-translate-y-0.5 hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900/30 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
+            >
+              Book a consult
+            </a>
+          </div>
+        </div>
+      </header>
 
-    .icon {
-      width: 3rem;
-      height: 3rem;
-      margin: 0 auto 1rem;
-      display: block;
-      color: #111111;
-    }
+      <main id="top">
+        <section class="relative overflow-hidden">
+          <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_right,_rgba(59,130,246,0.16),_transparent_35%),radial-gradient(circle_at_bottom_left,_rgba(34,197,94,0.14),_transparent_30%)] dark:bg-[radial-gradient(circle_at_top_right,_rgba(59,130,246,0.18),_transparent_35%),radial-gradient(circle_at_bottom_left,_rgba(34,197,94,0.12),_transparent_30%)]"></div>
+          <div class="mx-auto grid max-w-7xl items-center gap-16 px-4 py-20 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:py-28">
+            <div>
+              <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-4 py-2 text-sm font-medium text-slate-600 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300">
+                <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                1:1 coaching for real-life schedules
+              </div>
+              <h1 class="max-w-3xl text-5xl font-black tracking-tight text-slate-950 sm:text-6xl lg:text-7xl dark:text-white">
+                Get stronger without living in the gym.
+              </h1>
+              <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-600 sm:text-xl dark:text-slate-300">
+                Structured training, practical nutrition, and weekly accountability for people who want visible progress and a plan they can actually follow.
+              </p>
 
-    h1 {
-      margin: 0 0 0.5rem;
-      font-size: 1.5rem;
-      font-weight: 600;
-    }
+              <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+                <a
+                  href="#contact"
+                  class="inline-flex h-14 items-center justify-center rounded-full bg-slate-900 px-7 text-base font-semibold text-white shadow-xl shadow-slate-900/20 transition hover:-translate-y-0.5 hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900/30 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
+                >
+                  Start your assessment
+                </a>
+                <a
+                  href="#results"
+                  class="inline-flex h-14 items-center justify-center rounded-full border border-slate-300 bg-white px-7 text-base font-semibold text-slate-800 transition hover:-translate-y-0.5 hover:border-slate-400 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-slate-900/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+                >
+                  See real outcomes
+                </a>
+              </div>
 
-    p {
-      margin: 0;
-      font-size: 1rem;
-      line-height: 1.5;
-      color: #444444;
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M12 3L4 7V12C4 17 7.4 20.9 12 22C16.6 20.9 20 17 20 12V7L12 3Z" stroke="currentColor" stroke-width="1.5"/>
-      <path d="M9.5 12L11.25 13.75L15 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <h1>Open for Editing</h1>
-    <p>Agent: edit this page freely and keep it simple.</p>
-  </main>
-</body>
+              <div class="mt-10 grid gap-4 sm:grid-cols-3">
+                <div class="rounded-3xl border border-slate-200 bg-white/85 p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/80">
+                  <div class="text-3xl font-black text-slate-900 dark:text-white">12</div>
+                  <div class="mt-1 text-sm text-slate-500 dark:text-slate-400">week focused transformation blocks</div>
+                </div>
+                <div class="rounded-3xl border border-slate-200 bg-white/85 p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/80">
+                  <div class="text-3xl font-black text-slate-900 dark:text-white">3x</div>
+                  <div class="mt-1 text-sm text-slate-500 dark:text-slate-400">weekly check-ins and adjustments</div>
+                </div>
+                <div class="rounded-3xl border border-slate-200 bg-white/85 p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/80">
+                  <div class="text-3xl font-black text-slate-900 dark:text-white">1</div>
+                  <div class="mt-1 text-sm text-slate-500 dark:text-slate-400">clear program built around your life</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative">
+              <div class="absolute -left-8 -top-8 h-28 w-28 rounded-full bg-emerald-400/20 blur-3xl"></div>
+              <div class="absolute -right-10 bottom-10 h-36 w-36 rounded-full bg-blue-500/20 blur-3xl"></div>
+
+              <div class="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-5 shadow-[var(--shadow-soft)] dark:border-slate-800 dark:bg-slate-900">
+                <div class="flex items-center justify-between border-b border-slate-200 pb-4 dark:border-slate-800">
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900 dark:text-white">This week</p>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Simple, progressive, trackable</p>
+                  </div>
+                  <div class="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                    On pace
+                  </div>
+                </div>
+
+                <div class="mt-5 space-y-4">
+                  <div class="rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/60">
+                    <div class="flex items-center justify-between text-sm">
+                      <span class="font-semibold text-slate-800 dark:text-slate-100">Training adherence</span>
+                      <span class="font-semibold text-slate-500 dark:text-slate-400">92%</span>
+                    </div>
+                    <div class="mt-3 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+                      <div class="h-full w-[92%] rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500"></div>
+                    </div>
+                  </div>
+
+                  <div class="grid gap-4 sm:grid-cols-2">
+                    <div class="rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
+                      <p class="text-sm text-slate-500 dark:text-slate-400">Next workout</p>
+                      <p class="mt-2 text-lg font-bold text-slate-950 dark:text-white">Lower body strength</p>
+                      <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">55 min · dumbbell focused</p>
+                    </div>
+                    <div class="rounded-2xl border border-slate-200 p-4 dark:border-slate-800">
+                      <p class="text-sm text-slate-500 dark:text-slate-400">Nutrition focus</p>
+                      <p class="mt-2 text-lg font-bold text-slate-950 dark:text-white">Protein at breakfast</p>
+                      <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">One simple habit, all week</p>
+                    </div>
+                  </div>
+
+                  <div class="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-900 to-slate-800 p-5 text-white dark:border-slate-800">
+                    <p class="text-sm text-slate-300">Coach note</p>
+                    <p class="mt-2 text-base leading-7">
+                      “You don’t need a harder plan. You need a plan you can repeat on your busiest week.”
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="results" class="border-t border-slate-200 py-20 dark:border-slate-800">
+          <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl">
+              <p class="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">Social proof</p>
+              <h2 class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl dark:text-white">
+                Results that feel realistic, then become repeatable.
+              </h2>
+            </div>
+
+            <div class="mt-10 grid gap-6 md:grid-cols-3">
+              <article class="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <p class="text-sm font-semibold text-slate-500 dark:text-slate-400">Client profile</p>
+                <p class="mt-3 text-lg font-bold text-slate-950 dark:text-white">Busy parent, limited time</p>
+                <p class="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
+                  “I finally stopped starting over every Monday. The plan fit my schedule instead of fighting it.”
+                </p>
+              </article>
+              <article class="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <p class="text-sm font-semibold text-slate-500 dark:text-slate-400">Client profile</p>
+                <p class="mt-3 text-lg font-bold text-slate-950 dark:text-white">Former athlete, rebuilding consistency</p>
+                <p class="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
+                  “I needed structure, not hype. The weekly check-ins kept me honest without feeling overwhelming.”
+                </p>
+              </article>
+              <article class="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <p class="text-sm font-semibold text-slate-500 dark:text-slate-400">Client profile</p>
+                <p class="mt-3 text-lg font-bold text-slate-950 dark:text-white">First-time lifter, confidence building</p>
+                <p class="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
+                  “The workouts were clear, the food guidance was practical, and I never felt lost in the gym again.”
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="process" class="py-20">
+          <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+              <div>
+                <p class="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">Process</p>
+                <h2 class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl dark:text-white">
+                  A simple coaching system built to reduce friction.
+                </h2>
+                <p class="mt-5 max-w-xl text-base leading-7 text-slate-600 dark:text-slate-300">
+                  We start with your schedule, your current activity level, and your goal. Then we build a plan that fits the week you already have.
+                </p>
+              </div>
+
+              <div class="grid gap-4">
+                <div class="flex gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                  <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-900 text-sm font-black text-white dark:bg-white dark:text-slate-900">1</div>
+                  <div>
+                    <h3 class="text-lg font-bold text-slate-950 dark:text-white">Assessment</h3>
+                    <p class="mt-1 text-sm leading-7 text-slate-600 dark:text-slate-300">We map your goals, constraints, injury history, and training experience.</p>
+                  </div>
+                </div>
+                <div class="flex gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                  <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-900 text-sm font-black text-white dark:bg-white dark:text-slate-900">2</div>
+                  <div>
+                    <h3 class="text-lg font-bold text-slate-950 dark:text-white">Plan</h3>
+                    <p class="mt-1 text-sm leading-7 text-slate-600 dark:text-slate-300">Your training split, nutrition targets, and recovery priorities are set in plain language.</p>
+                  </div>
+                </div>
+                <div class="flex gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                  <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-900 text-sm font-black text-white dark:bg-white dark:text-slate-900">3</div>
+                  <div>
+                    <h3 class="text-lg font-bold text-slate-950 dark:text-white">Adjust</h3>
+                    <p class="mt-1 text-sm leading-7 text-slate-600 dark:text-slate-300">Each week we review progress and make small changes that keep momentum high.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="plans" class="border-y border-slate-200 py-20 dark:border-slate-800">
+          <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div class="max-w-2xl">
+                <p class="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">Plans</p>
+                <h2 class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl dark:text-white">
+                  Choose the level of support that matches your pace.
+                </h2>
+              </div>
+              <p class="max-w-xl text-sm leading-7 text-slate-500 dark:text-slate-400">
+                No fluff, no upsell maze. Pick the coaching style that matches how much guidance you want each week.
+              </p>
+            </div>
+
+            <div class="mt-10 grid gap-6 lg:grid-cols-3">
+              <article class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <h3 class="text-xl font-black text-slate-950 dark:text-white">Foundation</h3>
+                <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Best for self-starters who want structure.</p>
+                <div class="mt-6 text-4xl font-black text-slate-950 dark:text-white">$149<span class="text-base font-semibold text-slate-500 dark:text-slate-400">/mo</span></div>
+                <ul class="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                  <li>• Custom training template</li>
+                  <li>• Monthly check-in</li>
+                  <li>• Nutrition guide</li>
+                </ul>
+                <a href="#contact" class="mt-8 inline-flex h-12 w-full items-center justify-center rounded-full border border-slate-300 bg-white font-semibold text-slate-800 transition hover:border-slate-400 hover:shadow-md dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">
+                  Apply for Foundation
+                </a>
+              </article>
+
+              <article class="rounded-[2rem] border border-slate-900 bg-slate-900 p-6 shadow-xl shadow-slate-900/20 dark:border-white dark:bg-white">
+                <div class="inline-flex rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-400 dark:bg-emerald-500/10 dark:text-emerald-700">
+                  Most popular
+                </div>
+                <h3 class="mt-4 text-xl font-black text-white dark:text-slate-950">Momentum</h3>
+                <p class="mt-2 text-sm text-slate-300 dark:text-slate-500">Best for steady progress and accountability.</p>
+                <div class="mt-6 text-4xl font-black text-white dark:text-slate-950">$249<span class="text-base font-semibold text-slate-400 dark:text-slate-500">/mo</span></div>
+                <ul class="mt-6 space-y-3 text-sm text-slate-300 dark:text-slate-600">
+                  <li>• Weekly programming updates</li>
+                  <li>• Weekly coaching call</li>
+                  <li>• Habit and nutrition support</li>
+                </ul>
+                <a href="#contact" class="mt-8 inline-flex h-12 w-full items-center justify-center rounded-full bg-white font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-slate-200 dark:bg-slate-900 dark:text-white">
+                  Apply for Momentum
+                </a>
+              </article>
+
+              <article class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <h3 class="text-xl font-black text-slate-950 dark:text-white">Elite</h3>
+                <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Best for high-touch transformation support.</p>
+                <div class="mt-6 text-4xl font-black text-slate-950 dark:text-white">$399<span class="text-base font-semibold text-slate-500 dark:text-slate-400">/mo</span></div>
+                <ul class="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                  <li>• Bi-weekly coach call</li>
+                  <li>• Faster feedback loops</li>
+                  <li>• Priority messaging support</li>
+                </ul>
+                <a href="#contact" class="mt-8 inline-flex h-12 w-full items-center justify-center rounded-full border border-slate-300 bg-white font-semibold text-slate-800 transition hover:border-slate-400 hover:shadow-md dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">
+                  Apply for Elite
+                </a>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="faq" class="py-20">
+          <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+              <p class="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">FAQ</p>
+              <h2 class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl dark:text-white">
+                Straight answers for the first decision point.
+              </h2>
+            </div>
+
+            <div class="mt-10 space-y-4" data-faq>
+              <details class="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <summary class="cursor-pointer list-none text-lg font-bold text-slate-950 outline-none dark:text-white">
+                  Do I need gym experience to start?
+                </summary>
+                <p class="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
+                  No. The program is designed to meet you where you are, whether you’re brand new or getting back into a routine after a long break.
+                </p>
+              </details>
+              <details class="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <summary class="cursor-pointer list-none text-lg font-bold text-slate-950 outline-none dark:text-white">
+                  What if my schedule changes every week?
+                </summary>
+                <p class="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
+                  That’s normal. We build the plan around your available time and adjust it when life gets busy so you stay consistent.
+                </p>
+              </details>
+              <details class="group rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <summary class="cursor-pointer list-none text-lg font-bold text-slate-950 outline-none dark:text-white">
+                  Is nutrition coaching included?
+                </summary>
+                <p class="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
+                  Yes, every plan includes practical nutrition guidance. It is built to be useful, not extreme.
+                </p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" class="border-t border-slate-200 py-20 dark:border-slate-800">
+          <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid gap-10 rounded-[2rem] bg-slate-900 px-6 py-10 text-white shadow-2xl shadow-slate-900/20 md:grid-cols-[1fr_0.9fr] md:px-10 lg:px-12">
+              <div>
+                <p class="text-sm font-semibold uppercase tracking-[0.2em] text-emerald-400">Final CTA</p>
+                <h2 class="mt-3 max-w-xl text-3xl font-black tracking-tight sm:text-4xl">
+                  Ready for a plan that makes progress feel manageable?
+                </h2>
+                <p class="mt-4 max-w-xl text-base leading-7 text-slate-300">
+                  Apply for coaching and get a clear recommendation based on your goals, schedule, and current fitness level.
+                </p>
+              </div>
+
+              <form class="grid gap-4 rounded-[1.5rem] bg-white p-6 text-slate-900 shadow-lg" novalidate data-contact-form>
+                <div>
+                  <label for="name" class="mb-2 block text-sm font-semibold">Name</label>
+                  <input id="name" name="name" type="text" required class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-slate-900 focus:bg-white focus:ring-2 focus:ring-slate-900/10" placeholder="Alex Johnson" />
+                </div>
+                <div>
+                  <label for="email" class="mb-2 block text-sm font-semibold">Email</label>
+                  <input id="email" name="email" type="email" required class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-slate-900 focus:bg-white focus:ring-2 focus:ring-slate-900/10" placeholder="alex@example.com" />
+                </div>
+                <div>
+                  <label for="goal" class="mb-2 block text-sm font-semibold">Primary goal</label>
+                  <select id="goal" name="goal" required class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm outline-none transition focus:border-slate-900 focus:bg-white focus:ring-2 focus:ring-slate-900/10">
+                    <option value="">Choose one</option>
+                    <option>Lose fat</option>
+                    <option>Build muscle</option>
+                    <option>Get stronger</option>
+                    <option>Improve consistency</option>
+                  </select>
+                </div>
+                <button type="submit" class="mt-2 inline-flex h-12 items-center justify-center rounded-full bg-slate-900 px-6 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900/30">
+                  Send my application
+                </button>
+                <p class="text-xs leading-6 text-slate-500">
+                  No spam. You’ll get a direct reply with the next step if it’s a fit.
+                </p>
+                <p class="hidden rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700" data-form-success>
+                  Thanks — your application has been queued. We’ll follow up shortly.
+                </p>
+                <p class="hidden rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700" data-form-error>
+                  Please complete your name, email, and goal before sending.
+                </p>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="border-t border-slate-200 py-10 dark:border-slate-800">
+        <div class="mx-auto flex max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+          <div>
+            <p class="text-sm font-semibold text-slate-900 dark:text-white">Forge Fitness Coaching</p>
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Structured training for busy adults who want real momentum.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <a href="#results" class="transition hover:text-slate-900 dark:hover:text-white">Results</a>
+            <a href="#process" class="transition hover:text-slate-900 dark:hover:text-white">Process</a>
+            <a href="#plans" class="transition hover:text-slate-900 dark:hover:text-white">Plans</a>
+            <a href="#contact" class="transition hover:text-slate-900 dark:hover:text-white">Apply</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const themeToggle = document.querySelector("[data-theme-toggle]");
+        const themeLabel = document.querySelector("[data-theme-label]");
+        const themeIcon = document.querySelector("[data-theme-icon]");
+        const contactForm = document.querySelector("[data-contact-form]");
+        const successMessage = document.querySelector("[data-form-success]");
+        const errorMessage = document.querySelector("[data-form-error]");
+
+        const setTheme = (isDark) => {
+          root.classList.toggle("dark", isDark);
+          try {
+            localStorage.theme = isDark ? "dark" : "light";
+          } catch (e) {}
+          if (themeLabel) themeLabel.textContent = isDark ? "Light" : "Dark";
+          if (themeIcon) themeIcon.textContent = isDark ? "☀" : "☾";
+          if (themeToggle) themeToggle.setAttribute("aria-pressed", String(isDark));
+        };
+
+        if (themeToggle) {
+          themeToggle.addEventListener("click", () => {
+            setTheme(!root.classList.contains("dark"));
+          });
+          setTheme(root.classList.contains("dark"));
+        }
+
+        if (contactForm) {
+          contactForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const formData = new FormData(contactForm);
+            const name = String(formData.get("name") || "").trim();
+            const email = String(formData.get("email") || "").trim();
+            const goal = String(formData.get("goal") || "").trim();
+
+            if (successMessage) successMessage.classList.add("hidden");
+            if (errorMessage) errorMessage.classList.add("hidden");
+
+            if (!name || !email || !goal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+              if (errorMessage) errorMessage.classList.remove("hidden");
+              return;
+            }
+
+            contactForm.reset();
+            if (successMessage) successMessage.classList.remove("hidden");
+          });
+        }
+      })();
+    </script>
+  </body>
 </html>
